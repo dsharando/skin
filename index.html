@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Мой уход">
+<link rel="apple-touch-icon" href="icon.png">
+<title>Мой уход</title>
+<style>
+:root{color-scheme:light;--bg:#f3f4f9;--card:#fff;--text:#1d2033;--muted:#686d85;--line:#e1e3ee;--accent:#5662b8;--on:#fff;--am:#e8a600;--ex:#0f9d8a;--pm:#5b4bc4;--bad:#c6394f}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#12131a;--card:#1d1f2a;--text:#eceef8;--muted:#9a9fb8;--line:#2e3140;--accent:#96a0f0;--on:#12131a;--am:#ffc933;--ex:#4fd6c0;--pm:#a99bff;--bad:#ff7a8c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 -apple-system,system-ui,sans-serif;padding:env(safe-area-inset-top) 14px calc(90px + env(safe-area-inset-bottom))}
+h1{font-size:28px;margin:18px 0 12px}h2{font-size:17px;margin:20px 0 8px}
+.card{background:var(--card);border-radius:14px;padding:4px 14px;margin-bottom:10px}
+.row{display:flex;gap:12px;align-items:center;width:100%;padding:11px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--text);font:inherit;text-align:left}
+.row:last-child{border-bottom:0}.grow{flex:1;min-width:0}.muted{color:var(--muted);font-size:14px}
+button{font:inherit;cursor:pointer;color:var(--accent)}
+.btn{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.main{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.wide{width:100%;margin:6px 0}.danger{color:var(--bad)}
+input,select,textarea{font:inherit;width:100%;padding:11px;margin:6px 0;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text)}
+input[type=checkbox]{width:22px;height:22px;margin:0;flex:none;accent-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:2px}
+.day{border:0;background:none;color:var(--text);padding:4px 0 3px;border-radius:10px;min-height:46px}
+.day.sel{background:var(--accent);color:var(--on)}.day.today{font-weight:700}
+.dots{height:13px;display:flex;justify-content:center;align-items:center;gap:1px}.day{position:relative}.day{position:relative}.fire{position:absolute;top:-6px;right:-3px;width:16px;height:16px;padding:2px;border-radius:50%;line-height:0}.fire svg{width:12px;height:12px}.day.sel .fire{background:var(--card);box-shadow:0 0 0 1px var(--accent)}.dots svg{width:11px;height:11px;flex:none}
+.day.sel .dots:not(:empty){background:var(--card);border-radius:7px;margin:1px 3px 0}
+.head{display:flex;justify-content:space-between;align-items:center;padding:6px 0}
+.head button{background:none;border:0;font-size:24px;padding:4px 16px}
+img.thumb,.thumb{width:46px;height:46px;border-radius:9px;object-fit:cover;background:var(--line);flex:none}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;background:none;padding:14px 0;color:var(--muted);font-size:14px}
+nav button.on{color:var(--accent);font-weight:700}
+dialog{border:0;padding:0;width:100%;max-width:600px;height:94%;max-height:94%;background:var(--bg);color:var(--text);border-radius:18px 18px 0 0;margin:auto auto 0}
+dialog::backdrop{background:#0007}
+.top{position:sticky;top:0;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px}
+.body{padding:0 14px 40px}
+
+:root{--bg:#eef0f9;--card:rgba(255,255,255,.62);--chip:#fff;--text:#181a2e;--muted:#5f6584;--line:rgba(90,100,160,.14);--accent:#5b63d6;--glass:rgba(255,255,255,.78);--edge:rgba(255,255,255,.9);--g1:#c9d4ff;--g2:#e6d2f7;--g3:#c5ebe4}
+@media (prefers-color-scheme:dark){:root{--bg:#11121c;--card:rgba(44,47,70,.62);--chip:#f4f5ff;--text:#eceefb;--muted:#a4a9c6;--line:rgba(190,200,255,.12);--accent:#8b93f0;--glass:rgba(36,39,60,.82);--edge:rgba(255,255,255,.12);--g1:#252f66;--g2:#3c2752;--g3:#153f3c}}
+body{background:radial-gradient(circle at 0 0,var(--g1),transparent 45%),radial-gradient(circle at 100% 35%,var(--g2),transparent 45%),radial-gradient(circle at 20% 90%,var(--g3),transparent 45%),var(--bg);background-attachment:fixed;min-height:100vh;padding-bottom:calc(108px + env(safe-area-inset-bottom))}
+h1{font-size:34px}
+.card{border-radius:26px;border:1px solid var(--edge);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 8px 28px rgba(60,70,140,.1)}
+.btn,input,select,textarea{border-radius:16px}
+.day.sel .dots:not(:empty){background:var(--chip)}
+.day.sel .fire{background:var(--chip)}
+
+.day.sel .dots{--am:#e8a600;--pm:#5b4bc4;--ex:#0f9d8a}.day.sel .fire{--bad:#c6394f}
+nav{left:14px;right:14px;bottom:calc(10px + env(safe-area-inset-bottom));padding-bottom:0;border:1px solid var(--edge);border-radius:32px;background:var(--glass);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 8px 28px rgba(60,70,140,.2)}
+.crop{position:relative;width:100%;max-width:320px;aspect-ratio:1;margin:8px auto;overflow:hidden;border-radius:16px;touch-action:none;cursor:move;user-select:none;-webkit-user-select:none}.crop[hidden]{display:none}.crop img{position:absolute;max-width:none;pointer-events:none;-webkit-touch-callout:none}dialog{overscroll-behavior:contain}body:has(dialog[open]){overflow:hidden}input[hidden]{display:none}
+input[type=checkbox]{all:revert;width:22px;height:22px;margin:0;flex:none;accent-color:var(--accent)}
+.plus{display:flex;align-items:center;justify-content:center;width:28px;height:28px;flex:none;border-radius:50%;color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}.plus svg{width:15px;height:15px}
+.add{display:flex;gap:8px;align-items:center}.add input{flex:1;min-width:0;margin:0}.add .btn{flex:none}
+.add[hidden]{display:none}.link{display:block;margin:0 0 12px auto;padding:4px 8px;border:0;background:none;font-size:14px}
+#ok[hidden],#done[hidden],#note[hidden],#editSym[hidden]{display:none}
+nav{padding-left:22px;padding-right:22px;justify-content:space-between}nav button{flex:0 0 auto;padding-left:4px;padding-right:4px}
+*{-webkit-tap-highlight-color:transparent}
+:root{--press:color-mix(in srgb,var(--accent) 14%,transparent)}
+.row,nav button{position:relative;z-index:0}
+.row::before,nav button::before{content:"";position:absolute;z-index:-1;border-radius:999px;background:transparent;pointer-events:none}
+.row::before{inset:4px -8px;border-radius:16px}
+nav button::before{inset:8px -8px}
+.row:active::before,nav button:active::before{background:var(--press)}
+.btn:not(.main):active,.day:not(.sel):active,.link:active,.head button:active{background:var(--press)}
+.link,.head button{border-radius:999px}
+.btn.main:active,.day.sel:active,.tile:active{filter:brightness(.9)}
+</style>
+</head>
+<body>
+<main id="app">Загрузка…</main>
+<nav id="nav"></nav>
+<dialog id="dlg"></dialog>
+<script>
+const TYPES=["Средство для умывания","Демакияж","Тонер","Сыворотка","Актив","Крем","Крем для век","Дневной крем","Ночной крем","SPF","Маска","Пилинг","Другое"];
+const CALM="Все спокойно";
+const SYMPTOMS=["Прыщи","Покраснение","Сухость",CALM];
+const SLOTS={morning:"Утро",evening:"Вечер",extra:"Дополнительный"};
+const svg=(c,box,d)=>`<svg viewBox="${box}" aria-hidden="true" style="color:var(--${c})" fill="currentColor">${d}</svg>`;
+const ICONS={
+  morning:svg("am","0 0 24 24",'<circle cx="12" cy="12" r="6.5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>'),
+  evening:svg("pm","0 0 24 24",'<path d="M22 15A11 11 0 0 1 9 2a11 11 0 1 0 13 13Z"/>'),
+  extra:svg("ex","0 0 24 24",'<path d="M12 0l3.5 7.7 8.5 1-6.3 5.7 1.7 8.4L12 18.6l-7.4 4.2 1.7-8.4L0 8.700l8.500-1Z"/>')
+};
+const FIRE=svg("bad","0 0 24 24",'<path d="M13 0c1 5-2 6.500-4 9-1 1.300-1.500 2.500-1.500 4-1.500-.8-2.200-2.300-2.300-4C3 11 2.500 13 2.500 15a9.500 9 0 0 0 19 0c0-6.500-4.500-12-8.500-15Z"/>');
+const PLUS='<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span>';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const parse=k=>{const[y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d)};
+const nice=k=>parse(k).toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"});
+
+let db, S={products:[],templates:[],entries:[],logs:{},autofillFrom:null,lastBackup:null};
+let tab="cal", selected=key(new Date()), month=new Date(new Date().getFullYear(),new Date().getMonth(),1);
+
+function request(r){return new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+// Свой список реакций и замена буквы в старых записях
+function normalize(){
+  const fix=x=>x.replace(/\u0451/g,"\u0435").replace(/\u0401/g,"\u0415");
+  Object.values(S.logs).forEach(l=>l.symptoms=l.symptoms.map(fix));
+  S.symptoms=[...new Set((S.symptoms||SYMPTOMS).map(fix))];
+}
+async function openDB(){
+  const r=indexedDB.open("skin",1);
+  r.onupgradeneeded=()=>r.result.createObjectStore("kv");
+  db=await request(r);
+  const saved=await request(db.transaction("kv").objectStore("kv").get("state"));
+  if(saved)S=saved;
+  normalize();
+}
+function save(){
+  return new Promise(ok=>{
+    const fail=()=>{alert("Не удалось сохранить. Проверьте свободное место на телефоне.");ok(false)};
+    try{
+      const t=db.transaction("kv","readwrite");
+      t.objectStore("kv").put(S,"state");
+      t.oncomplete=()=>ok(true);t.onabort=fail;
+    }catch(e){fail()}
+  });
+}
+// Заполняет прошедшие пустые дни наборами по умолчанию, каждый день только один раз
+async function autofill(){
+  const today=key(new Date());
+  if(!S.autofillFrom){S.autofillFrom=today;return save()}
+  if(S.autofillFrom>=today)return;
+  for(let d=parse(S.autofillFrom);key(d)<today;d.setDate(d.getDate()+1)){
+    for(const slot of["morning","evening"]){
+      const t=S.templates.find(t=>t[slot]);
+      if(t&&!S.entries.some(e=>e.day===key(d)&&e.slot===slot))
+        S.entries.push({id:uid(),day:key(d),slot,products:[...t.products],note:"",skipped:false,auto:true});
+    }
+  }
+  S.autofillFrom=today;
+  return save();
+}
+
+const product=id=>S.products.find(p=>p.id===id);
+const names=ids=>ids.map(id=>product(id)?.name).filter(Boolean).join(", ");
+const thumb=p=>p.photo?`<img class="thumb" src="${esc(p.photo)}" alt="">`:`<span class="thumb"></span>`;
+
+function render(){
+  $("#nav").innerHTML=[["cal","Календарь"],["prod","Косметика"],["tpl","Наборы"],["more","Копия"]]
+    .map(([id,n])=>`<button class="${tab===id?"on":""}" data-a="tab" data-v="${id}">${n}</button>`).join("");
+  $("#app").innerHTML={cal:calendar,prod:productsView,tpl:templatesView,more:moreView}[tab]();
+}
+function calendar(){
+  const y=month.getFullYear(),m=month.getMonth();
+  let cells=["Пн","Вт","Ср","Чт","Пт","Сб","Вс"].map(d=>`<span class="muted">${d}</span>`).join("");
+  cells+="<span></span>".repeat((month.getDay()+6)%7);
+  for(let d=1;d<=new Date(y,m+1,0).getDate();d++){
+    const k=key(new Date(y,m,d)),done=S.entries.filter(e=>e.day===k&&!e.skipped);
+    const bad=S.logs[k]?.symptoms.some(s=>s!=="Все спокойно");
+    cells+=`<button class="day ${k===selected?"sel":""} ${k===key(new Date())?"today":""}" data-a="day" data-v="${k}">${d}<span class="dots">${["morning","evening","extra"].map(sl=>done.some(e=>e.slot===sl)?ICONS[sl]:"").join("")}</span>${bad?`<span class="fire">${FIRE}</span>`:""}</button>`;
+  }
+  const entry=e=>`<button class="row" data-a="entry" data-v="${e.id}"><span class="grow"><b>${SLOTS[e.slot]}</b>${e.auto?' <span class="muted">из набора</span>':""}<div class="muted">${e.skipped?"Уход пропущен":esc(names(e.products))}</div>${e.note?`<div class="muted">${esc(e.note)}</div>`:""}</span></button>`;
+  const list=S.entries.filter(e=>e.day===selected);
+  const slot=s=>{const l=list.filter(e=>e.slot===s);return l.length?l.map(entry).join(""):`<button class="row" data-a="newEntry" data-v="${s}">${PLUS}${SLOTS[s]}</button>`};
+  const log=S.logs[selected];
+  return `<h1>Мой уход</h1><div class="card"><div class="head"><button data-a="month" data-v="-1" aria-label="Предыдущий месяц">‹</button><b>${month.toLocaleDateString("ru-RU",{month:"long",year:"numeric"})}</b><button data-a="month" data-v="1" aria-label="Следующий месяц">›</button></div><div class="grid">${cells}</div></div>
+  <h2>${nice(selected)}</h2><div class="card">${slot("morning")}${slot("evening")}${list.filter(e=>e.slot==="extra").map(entry).join("")}<button class="row" data-a="newEntry" data-v="extra">${PLUS}Дополнительный уход</button></div>
+  <h2>Реакция кожи</h2><div class="card">${log?`<div class="row"><span>${esc(log.symptoms.join(", "))}<div class="muted">${esc(log.note)}</div></span></div>`:""}<button class="row" data-a="reaction">${log?"Изменить реакцию":PLUS+"Отметить реакцию"}</button></div>`;
+}
+function productsView(){
+  const item=p=>`<button class="row" data-a="product" data-v="${p.id}">${thumb(p)}<span class="grow">${esc(p.name)}</span></button>`;
+  const group=(title,l)=>l.length?`<h2>${title}</h2><div class="card">${l.map(item).join("")}</div>`:"";
+  return `<h1>Косметика</h1><button class="btn main wide" data-a="product">Добавить средство</button>`
+    +TYPES.map(t=>group(t,S.products.filter(p=>p.type===t&&!p.archived))).join("")
+    +group("Архив",S.products.filter(p=>p.archived));
+}
+function templatesView(){
+  return `<h1>Наборы</h1><button class="btn main wide" data-a="template">Создать набор</button>`+(S.templates.length?`<div class="card">${S.templates.map(t=>`<button class="row" data-a="template" data-v="${t.id}"><span class="grow">${esc(t.name)}<div class="muted">${esc(names(t.products))}</div>${t.morning?'<div class="muted">По умолчанию утром</div>':""}${t.evening?'<div class="muted">По умолчанию вечером</div>':""}</span></button>`).join("")}</div>`:`<p class="muted">Соберите, например, «Базовый вечер».</p>`);
+}
+function moreView(){
+  return `<h1>Резервная копия</h1><p>Все записи и фото лежат только на этом телефоне. Сохраняйте копию в «Файлы» хотя бы раз в неделю.</p><p class="muted">${S.lastBackup?"Последняя копия: "+nice(S.lastBackup):"Копий пока не было"}</p><button class="btn main wide" data-a="export">Сохранить копию</button><label class="btn wide" style="display:block;text-align:center">Восстановить из копии<input type="file" id="import" accept=".json,application/json" hidden></label>`;
+}
+
+function sure(b){
+  if(b.dataset.sure)return true;
+  b.dataset.sure="1";const label=b.textContent;b.textContent="Точно удалить?";
+  setTimeout(()=>{delete b.dataset.sure;b.textContent=label},3000);
+  return false;
+}
+function sheet(title,body,onSave,onDelete){
+  const d=$("#dlg");
+  d.innerHTML=`<div class="top"><button class="btn" id="cancel">Отмена</button><b>${title}</b><button class="btn main" id="ok">Сохранить</button></div><div class="body">${body}${onDelete?'<button class="btn wide danger" id="del">Удалить</button>':""}</div>`;
+  $("#cancel").onclick=()=>d.close();
+  $("#ok").onclick=async()=>{if(onSave()===false)return;await save();d.close();render()};
+  if(onDelete)$("#del").onclick=async ev=>{if(!sure(ev.target))return;onDelete();await save();d.close();render()};
+  d.showModal();d.scrollTop=0;
+}
+function picker(chosen){
+  return TYPES.map(t=>{
+    const l=S.products.filter(p=>p.type===t&&(!p.archived||chosen.includes(p.id)));
+    return l.length?`<h2>${t}</h2><div class="card">${l.map(p=>`<label class="row">${thumb(p)}<span class="grow">${esc(p.name)}</span><input type="checkbox" class="pick" value="${p.id}" ${chosen.includes(p.id)?"checked":""}></label>`).join("")}</div>`:"";
+  }).join("")||'<p class="muted">Сначала добавьте средства во вкладке «Косметика».</p>';
+}
+const picked=()=>[...document.querySelectorAll(".pick:checked")].map(i=>i.value);
+const check=(id,label,on)=>`<label class="row"><span class="grow">${label}</span><input type="checkbox" id="${id}" ${on?"checked":""}></label>`;
+
+function editEntry(e,slot){
+  const chosen=e?e.products:[];
+  sheet(SLOTS[e?e.slot:slot],
+    `<div class="card">${check("skip","Уход пропущен",e?.skipped)}</div>
+    <select id="apply"><option value="">Добавить из набора…</option>${S.templates.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join("")}</select>
+    <textarea id="note" placeholder="Заметка">${esc(e?.note)}</textarea>${picker(chosen)}`,
+    ()=>{
+      const skipped=$("#skip").checked,products=skipped?[]:picked();
+      if(!skipped&&!products.length){alert("Отметьте средства или «Уход пропущен».");return false}
+      const data={products,skipped,note:$("#note").value.trim(),auto:false};
+      if(e)Object.assign(e,data);else S.entries.push({id:uid(),day:selected,slot,...data});
+    },
+    e&&(()=>{S.entries=S.entries.filter(x=>x!==e)}));
+  $("#apply").onchange=ev=>{
+    const t=S.templates.find(t=>t.id===ev.target.value);
+    if(t)document.querySelectorAll(".pick").forEach(i=>{if(t.products.includes(i.value))i.checked=true});
+    ev.target.value="";
+  };
+}
+function editReaction(){
+  const log=S.logs[selected],chosen=new Set(log?.symptoms);
+  let editing=false;
+  sheet("Реакция кожи",
+    `<div id="symList"></div>
+    <div class="add" id="addRow" hidden><input id="newSym" placeholder="Своя реакция" maxlength="40" enterkeyhint="done"><button class="btn" id="addSym">Добавить</button></div>
+    <button class="link" id="editSym">Изменить список</button>
+    <textarea id="note" rows="4" placeholder="Где и как проявилось">${esc(log?.note)}</textarea>`,
+    ()=>{
+      const symptoms=[...chosen],note=$("#note").value.trim();
+      if(symptoms.length||note)S.logs[selected]={symptoms,note};else delete S.logs[selected];
+    });
+  const choose=name=>{
+    if(name===CALM)chosen.clear();else chosen.delete(CALM);
+    chosen.add(name);
+  };
+  const draw=()=>{
+    // в списке свои реакции и те, что уже отмечены в этот день
+    const list=[...new Set([...S.symptoms,...chosen])];
+    $("#symList").innerHTML=list.length?`<div class="card">${list.map((n,i)=>editing
+      ?`<div class="row"><span class="grow">${esc(n)}</span><button class="btn danger" data-i="${i}">Удалить</button></div>`
+      :`<label class="row"><span class="grow">${esc(n)}</span><input type="checkbox" data-i="${i}" ${chosen.has(n)?"checked":""}></label>`).join("")}</div>`:'<p class="muted">Список пуст. Добавьте свою реакцию.</p>';
+    // в режиме списка вверху только «Готово», чтобы не путать с «Сохранить»
+    $("#editSym").hidden=$("#ok").hidden=$("#note").hidden=editing;
+    $("#done").hidden=$("#addRow").hidden=!editing;
+    $("#cancel").style.visibility=editing?"hidden":"";
+    $(".top b").textContent=editing?"Список реакций":"Реакция кожи";
+    $("#symList").querySelectorAll("input").forEach(el=>el.onchange=()=>{
+      const n=list[el.dataset.i];
+      if(el.checked)choose(n);else chosen.delete(n);
+      draw();
+    });
+    $("#symList").querySelectorAll("button").forEach(el=>el.onclick=async()=>{
+      if(!sure(el))return;
+      const n=list[el.dataset.i];
+      S.symptoms=S.symptoms.filter(x=>x!==n);chosen.delete(n);
+      await save();draw();
+    });
+  };
+  const add=async()=>{
+    const typed=$("#newSym").value.trim();if(!typed)return;
+    const name=S.symptoms.find(x=>x.toLowerCase()===typed.toLowerCase())||typed;
+    if(!S.symptoms.includes(name))S.symptoms.push(name);
+    choose(name);$("#newSym").value="";
+    await save();draw();
+  };
+  $("#addSym").onclick=add;
+  $("#newSym").onkeydown=e=>{if(e.key==="Enter")add()};
+  $("#ok").insertAdjacentHTML("afterend",'<button class="btn main" id="done">Готово</button>');
+  $("#editSym").onclick=()=>{editing=true;draw()};
+  $("#done").onclick=()=>{editing=false;draw()};
+  draw();
+}
+function shrink(file){
+  return new Promise((ok,no)=>{
+    const img=new Image(),url=URL.createObjectURL(file);
+    img.onload=()=>{
+      const k=Math.min(1,1200/Math.max(img.width,img.height)),c=document.createElement("canvas");
+      c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(url);ok(c.toDataURL("image/jpeg",.8));
+    };
+    img.onerror=no;img.src=url;
+  });
+}
+// Квадратная рамка: фото двигают пальцем и увеличивают двумя пальцами
+function cropper(box,src,view){
+  box.stop?.abort();
+  const stop=box.stop=new AbortController();
+  return new Promise((ok,no)=>{
+    const img=new Image();
+    img.onload=()=>{
+      const m=Math.min(img.width,img.height),rw=img.width/m,rh=img.height/m;
+      let{z=1,x=0,y=0}=view||{},changed=false;
+      const clamp=(v,r)=>Math.max(-(r*z-1)/2,Math.min((r*z-1)/2,v));
+      const draw=()=>{
+        x=clamp(x,rw);y=clamp(y,rh);
+        Object.assign(img.style,{width:rw*z*100+"%",height:rh*z*100+"%",left:(50-rw*z*50+x*100)+"%",top:(50-rh*z*50+y*100)+"%"});
+      };
+      // (fx, fy) — точка под пальцами относительно центра рамки, она остается на месте
+      const setZoom=(v,fx=0,fy=0)=>{const n=Math.max(1,Math.min(4,v));x=fx+(x-fx)*n/z;y=fy+(y-fy)*n/z;z=n;changed=true;draw()};
+      const move=(dx,dy)=>{x+=dx/box.clientWidth;y+=dy/box.clientWidth;changed=true;draw()};
+      const read=t=>{
+        const a=t[0],c=t[1]||t[0];
+        return{n:t.length,x:(a.clientX+c.clientX)/2,y:(a.clientY+c.clientY)/2,d:Math.hypot(a.clientX-c.clientX,a.clientY-c.clientY)};
+      };
+      let last=null;
+      const start=e=>{e.preventDefault();e.stopPropagation();last=e.touches.length?read(e.touches):null};
+      box.ontouchend=box.ontouchcancel=start;
+      box.addEventListener("touchstart",start,{passive:false,signal:stop.signal});
+      box.addEventListener("touchmove",e=>{
+        e.preventDefault();e.stopPropagation();
+        const now=read(e.touches);
+        if(last&&last.n===now.n){
+          move(now.x-last.x,now.y-last.y);
+          if(now.n>1&&last.d){
+            const r=box.getBoundingClientRect();
+            setZoom(z*now.d/last.d,(now.x-r.left)/r.width-.5,(now.y-r.top)/r.height-.5);
+          }
+        }
+        last=now;
+      },{passive:false,signal:stop.signal});
+      box.addEventListener("gesturestart",e=>e.preventDefault(),{signal:stop.signal});
+      box.onmousedown=e=>{
+        e.preventDefault();let px=e.clientX,py=e.clientY;
+        onmousemove=m=>{move(m.clientX-px,m.clientY-py);px=m.clientX;py=m.clientY};
+        onmouseup=()=>{onmousemove=onmouseup=null};
+      };
+      box.onwheel=e=>{e.preventDefault();setZoom(z*(e.deltaY<0?1.08:.92))};
+      img.alt="";img.draggable=false;box.replaceChildren(img);draw();
+      box.hidden=false;
+      ok({view:()=>({z,x,y}),changed:()=>changed,result:()=>{
+        const c=document.createElement("canvas"),side=600;c.width=c.height=side;
+        const w=rw*z*side,h=rh*z*side;
+        c.getContext("2d").drawImage(img,(side-w)/2+x*side,(side-h)/2+y*side,w,h);
+        return c.toDataURL("image/jpeg",.85);
+      }});
+    };
+    img.onerror=no;img.src=src;
+  });
+}
+function editProduct(p){
+  let original=p?.original||p?.photo||"",crop=null,fresh=false;
+  let photo=p?.photo||"",busy=false;
+  const used=p?[...new Set(S.entries.filter(e=>e.products.includes(p.id)).map(e=>e.day))].sort().reverse():[];
+  const history=p?`<h2>История</h2>${used.length?`<p>Впервые: ${nice(used[used.length-1])}<br>Дней использования: ${used.length}</p><div class="card">${used.map(k=>`<div class="row"><span>${nice(k)}<div class="muted">${esc(S.logs[k]?.symptoms.join(", "))}</div></span></div>`).join("")}</div>`:'<p class="muted">Пока не использовалось.</p>'}`:"";
+  sheet(p?"Средство":"Новое средство",
+    `<input id="name" placeholder="Название" value="${esc(p?.name)}"><select id="type">${TYPES.map(t=>`<option ${p?.type===t?"selected":""}>${t}</option>`).join("")}</select>
+    <label class="btn wide" style="display:block;text-align:center">Сделать или выбрать фото<input type="file" id="file" accept="image/*" hidden></label>
+    <div id="crop" class="crop" hidden></div>
+    ${p?`<div class="card">${check("arch","В архиве (больше не пользуюсь)",p.archived)}</div>`:""}${history}${p?.archived?'<p class="muted">Удаление уберет средство из истории и наборов. Вернуть его будет нельзя.</p>':""}`,
+    ()=>{
+      const name=$("#name").value.trim();
+      if(!name){alert("Введите название.");return false}
+      if(busy){alert("Фото еще обрабатывается.");return false}
+      if(crop&&(fresh||crop.changed()))photo=crop.result();
+      const data={name,type:$("#type").value,photo,original,view:crop?crop.view():p?.view,archived:!!$("#arch")?.checked};
+      if(p)Object.assign(p,data);else S.products.push({id:uid(),...data});
+    },
+    p?.archived&&(()=>removeProduct(p.id)));
+  const show=async()=>{crop=await cropper($("#crop"),original,fresh?null:p?.view)};
+  if(original)show().catch(()=>{});
+  $("#file").onchange=async ev=>{
+    if(!ev.target.files[0])return;
+    busy=true;
+    try{original=await shrink(ev.target.files[0]);fresh=true;await show()}
+    catch(e){alert("Не получилось открыть фото.")}
+    busy=false;
+  };
+}
+// Полное удаление: из списка, наборов и истории
+function removeProduct(id){
+  const without=x=>x.products.filter(i=>i!==id);
+  S.entries=S.entries.filter(e=>{
+    const had=e.products.includes(id);e.products=without(e);
+    return !had||e.products.length||e.note;
+  });
+  S.templates.forEach(t=>t.products=without(t));
+  S.templates=S.templates.filter(t=>t.products.length);
+  S.products=S.products.filter(x=>x.id!==id);
+}
+function editTemplate(t){
+  sheet(t?"Набор":"Новый набор",
+    `<input id="name" placeholder="Название набора" value="${esc(t?.name)}"><div class="card">${check("am","По умолчанию утром",t?.morning)}${check("pm","По умолчанию вечером",t?.evening)}</div>${picker(t?t.products:[])}`,
+    ()=>{
+      const name=$("#name").value.trim(),products=picked(),morning=$("#am").checked,evening=$("#pm").checked;
+      if(!name||!products.length){alert("Нужны название и хотя бы одно средство.");return false}
+      S.templates.forEach(o=>{if(morning)o.morning=false;if(evening)o.evening=false});
+      const data={name,products,morning,evening};
+      if(t)Object.assign(t,data);else S.templates.push({id:uid(),...data});
+    },
+    t&&(()=>{S.templates=S.templates.filter(x=>x!==t)}));
+}
+async function exportData(){
+  const today=key(new Date());
+  const file=new File([JSON.stringify({...S,lastBackup:today})],`uhod-${today}.json`,{type:"application/json"});
+  try{
+    if(navigator.canShare?.({files:[file]}))await navigator.share({files:[file]});
+    else{const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=file.name;a.click()}
+    S.lastBackup=today;await save();render();
+  }catch(e){if(e.name!=="AbortError")alert("Не удалось сохранить копию.")}
+}
+document.addEventListener("click",ev=>{
+  const b=ev.target.closest("[data-a]");if(!b)return;
+  const{a,v}=b.dataset;
+  if(a==="tab"){tab=v;render();scrollTo(0,0)}
+  if(a==="day"){selected=v;render()}
+  if(a==="month"){month=new Date(month.getFullYear(),month.getMonth()+Number(v),1);render()}
+  if(a==="entry")editEntry(S.entries.find(e=>e.id===v));
+  if(a==="newEntry")editEntry(null,v);
+  if(a==="reaction")editReaction();
+  if(a==="product")editProduct(product(v));
+  if(a==="template")editTemplate(S.templates.find(t=>t.id===v));
+  if(a==="export")exportData();
+});
+document.addEventListener("change",async ev=>{
+  if(ev.target.id!=="import"||!ev.target.files[0])return;
+  try{
+    const data=JSON.parse(await ev.target.files[0].text());
+    if(![data.products,data.templates,data.entries].every(Array.isArray)||!data.logs)throw 0;
+    if(data.products.some(p=>[p.photo,p.original].some(x=>x&&!x.startsWith("data:image/"))))throw 0;
+    const safe=x=>/^[a-z0-9]+$/.test(x.id);
+    if(![...data.products,...data.templates,...data.entries].every(safe))throw 0;
+    if(!confirm("Заменить все данные на телефоне данными из копии?"))return;
+    S=data;normalize();await save();render();
+  }catch(e){alert("Этот файл не похож на копию из приложения.")}
+});
+(async()=>{
+  try{await openDB()}catch(e){$("#app").textContent="Не удалось открыть данные. Закройте приложение и откройте снова.";return}
+  await autofill();render();
+  navigator.storage?.persist?.();
+  // без этого iPhone не показывает нажатое состояние
+  document.addEventListener("touchstart",()=>{},{passive:true});
+  if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+  document.addEventListener("visibilitychange",async()=>{if(!document.hidden&&!$("#dlg").open){await autofill();render()}});
+})();
+</script>
+</body>
+</html>
